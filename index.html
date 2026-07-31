@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyPulse - Weather & Air Quality Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                </div>
+                <h2>Sky<span>Pulse</span></h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i> Overview</a>
+                <a href="#forecast-section" class="nav-item"><i class="fa-solid fa-calendar-days"></i> 7-Day Forecast</a>
+                <a href="#air-quality-section" class="nav-item"><i class="fa-solid fa-wind"></i> Air Quality</a>
+                <a href="#analytics-section" class="nav-item"><i class="fa-solid fa-chart-line"></i> Hourly Graph</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-pill">
+                    <div class="avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                    <div class="user-info">
+                        <span class="name">Student Developer</span>
+                        <span class="role">2nd Year CS</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Search Bar & Header -->
+            <header class="header-bar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="city-input" placeholder="Search city worldwide (e.g. Mumbai, Tokyo, London, New York)..." autocomplete="off">
+                    <button class="btn btn-primary" id="search-btn">Search</button>
+                    <div class="search-suggestions hidden" id="search-suggestions"></div>
+                </div>
+                <div class="header-status">
+                    <button class="btn btn-secondary" id="location-btn">
+                        <i class="fa-solid fa-location-crosshairs"></i> My Location
+                    </button>
+                </div>
+            </header>
+
+            <!-- Hero Current Weather Banner -->
+            <section class="hero-section">
+                <div class="card hero-card" id="hero-card">
+                    <div class="hero-main">
+                        <div class="hero-location">
+                            <h1 id="current-city">Loading...</h1>
+                            <p id="current-date">--</p>
+                        </div>
+                        <div class="hero-temp-wrap">
+                            <div class="weather-icon-large" id="current-icon">
+                                <i class="fa-solid fa-sun"></i>
+                            </div>
+                            <div class="temp-display">
+                                <span id="current-temp">--</span><span class="unit">°C</span>
+                            </div>
+                        </div>
+                        <div class="hero-condition">
+                            <h2 id="current-condition">Fetching weather data...</h2>
+                            <p id="current-feels">Feels like --°C</p>
+                        </div>
+                    </div>
+
+                    <div class="hero-highlights">
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-droplet"></i>
+                            <div class="highlight-info">
+                                <span>Humidity</span>
+                                <strong id="humidity-val">--%</strong>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-wind"></i>
+                            <div class="highlight-info">
+                                <span>Wind Speed</span>
+                                <strong id="wind-val">-- km/h</strong>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-gauge-high"></i>
+                            <div class="highlight-info">
+                                <span>Pressure</span>
+                                <strong id="pressure-val">-- hPa</strong>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-eye"></i>
+                            <div class="highlight-info">
+                                <span>UV Index</span>
+                                <strong id="uv-val">--</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Air Quality & Hourly Analytics -->
+            <section class="grid-two-col" id="air-quality-section">
+                <!-- Air Quality Card -->
+                <div class="card aqi-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-lungs"></i> Air Quality Index (AQI)</h3>
+                        <span class="aqi-badge" id="aqi-status-badge">Moderate</span>
+                    </div>
+                    <div class="aqi-body">
+                        <div class="aqi-score">
+                            <span id="aqi-value">--</span>
+                            <small>AQI Index</small>
+                        </div>
+                        <div class="aqi-progress-bar-wrap">
+                            <div class="aqi-bar" id="aqi-bar" style="width: 40%;"></div>
+                        </div>
+                        <p class="aqi-desc" id="aqi-desc">Loading air quality metrics...</p>
+                    </div>
+                    <div class="pollutants-grid">
+                        <div class="pollutant-box">
+                            <span>PM2.5</span>
+                            <strong id="pm25-val">-- µg/m³</strong>
+                        </div>
+                        <div class="pollutant-box">
+                            <span>PM10</span>
+                            <strong id="pm10-val">-- µg/m³</strong>
+                        </div>
+                        <div class="pollutant-box">
+                            <span>NO₂</span>
+                            <strong id="no2-val">-- µg/m³</strong>
+                        </div>
+                        <div class="pollutant-box">
+                            <span>O₃</span>
+                            <strong id="o3-val">-- µg/m³</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 24-Hour Temp Graph -->
+                <div class="card chart-card" id="analytics-section">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-chart-line"></i> 24-Hour Temperature Trend</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="tempChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7-Day Forecast Section -->
+            <section class="forecast-section" id="forecast-section">
+                <div class="card forecast-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-calendar-week"></i> 7-Day Weather Forecast</h3>
+                    </div>
+                    <div class="forecast-grid" id="forecast-container">
+                        <!-- Dynamic forecast cards -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
